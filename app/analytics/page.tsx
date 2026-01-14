@@ -58,8 +58,8 @@ export default function AnalyticsPage() {
                                     <div className="flex items-center justify-between mb-2">
                                         <h3 className="font-semibold text-slate-100">{strategy}</h3>
                                         <span className={`text-2xl font-bold ${stats.winRate >= 60 ? 'text-[#22c55e]' :
-                                                stats.winRate >= 40 ? 'text-yellow-500' :
-                                                    'text-[#ef4444]'
+                                            stats.winRate >= 40 ? 'text-yellow-500' :
+                                                'text-[#ef4444]'
                                             }`}>
                                             {stats.winRate.toFixed(0)}%
                                         </span>
@@ -77,8 +77,8 @@ export default function AnalyticsPage() {
                                     <div className="mt-3 h-2 bg-slate-600 rounded-full overflow-hidden">
                                         <div
                                             className={`h-full ${stats.winRate >= 60 ? 'bg-[#22c55e]' :
-                                                    stats.winRate >= 40 ? 'bg-yellow-500' :
-                                                        'bg-[#ef4444]'
+                                                stats.winRate >= 40 ? 'bg-yellow-500' :
+                                                    'bg-[#ef4444]'
                                                 }`}
                                             style={{ width: `${stats.winRate}%` }}
                                         />
@@ -127,7 +127,7 @@ export default function AnalyticsPage() {
                                                 borderRadius: '8px',
                                                 color: '#f1f5f9',
                                             }}
-                                            formatter={(value: number) => formatIDR(value)}
+                                            formatter={(value: any) => [formatIDR(Number(value)), 'PnL']}
                                             labelFormatter={(label) => {
                                                 const date = new Date(label);
                                                 return date.toLocaleDateString('id-ID', {
@@ -169,8 +169,8 @@ export default function AnalyticsPage() {
                                 <CardContent className="pt-6">
                                     <p className="text-sm text-slate-400 mb-1">Current P&L</p>
                                     <p className={`text-2xl font-bold ${dailyData[dailyData.length - 1].cumulativePnL >= 0
-                                            ? 'text-[#22c55e]'
-                                            : 'text-[#ef4444]'
+                                        ? 'text-[#22c55e]'
+                                        : 'text-[#ef4444]'
                                         }`}>
                                         {formatIDR(dailyData[dailyData.length - 1].cumulativePnL)}
                                     </p>
